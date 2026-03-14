@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Game {
+  id              String   @id @default(cuid())
+  externalId      String?  @unique
+  league          String
+  homeTeam        String
+  awayTeam        String
+  homeTeamAbbr    String
+  awayTeamAbbr    String
+  homeScore       Int?
+  awayScore       Int?
+  scheduledTime   DateTime
+  actualStartTime DateTime?
+  spread          String?
+  overUnder       Float?
+  status          String   @default("upcoming")
+  venue           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  ratings         Rating[]
+}
+model Rating {
+  id               String   @id @default(cuid())
+  gameId           String
+  game             Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  excitement       Int
+  competitiveness  Int
+  qualityOfPlay    Int
+  overallEnjoyment Int
+  storylineDrama   Int
+  comment          String?
+  createdAt        DateTime @default(now())
+}
